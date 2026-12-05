@@ -188,9 +188,8 @@ public class FontsPopup extends PopupWindow {
         fontsText = (TextView) fontsize_popup.findViewById(R.id.fonts_text);
         fontsBrowse = fontsize_popup.findViewById(R.id.fonts_browse);
         fontsBrowse.setVisibility(View.GONE);
-        fontsText.setText(context.getString(R.string.add_more_fonts_to, TTFManager.USER_FONTS.toString()));
-        final SharedPreferences shared = PreferenceManager.getDefaultSharedPreferences(context);
         if (Build.VERSION.SDK_INT >= 30) {
+            final SharedPreferences shared = PreferenceManager.getDefaultSharedPreferences(context);
             fontsBrowse.setVisibility(View.VISIBLE);
             fontsBrowse.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -209,10 +208,12 @@ public class FontsPopup extends PopupWindow {
                     choicer.show(null);
                 }
             });
+        }
+        if (Build.VERSION.SDK_INT >= 29 || TTFManager.USER_FONTS == null ||
+                (Build.VERSION.SDK_INT >= 21 && !Storage.permitted(context, Storage.PERMISSIONS_RO))) {
             updatePath();
-        } else if (Build.VERSION.SDK_INT >= 21) {
-            if (!Storage.permitted(context, Storage.PERMISSIONS_RO))
-                fontsText.setText(context.getString(R.string.add_more_fonts_to, ttf.appFonts.toString()));
+        } else {
+            fontsText.setText(context.getString(R.string.add_more_fonts_to, TTFManager.USER_FONTS.toString()));
         }
         fontsList = (RecyclerView) fontsize_popup.findViewById(R.id.fonts_list);
         fontsList.setLayoutManager(new LinearLayoutManager(context));
