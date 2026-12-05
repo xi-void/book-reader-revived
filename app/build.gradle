@@ -16,6 +16,10 @@ android {
     packagingOptions {
         exclude 'META-INF/DEPENDENCIES'
     }
+    lint {
+        // GitHub distributes the APK directly. This check enforces Google Play submission deadlines.
+        disable 'ExpiredTargetSdkVersion'
+    }
     signingConfigs {
         release {
             storeFile file(project.findProperty('RELEASE_STORE_FILE') ?: 'none')
