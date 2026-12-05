@@ -143,35 +143,7 @@ public class TTFManager { // .ttf *.otf *.ttc
                         m_file.seek(offset);
                         read(table);
 
-                        // This is also a table. See http://developer.apple.com/fonts/ttrefman/rm06/Chap6name.html
-                        // According to Table 36, the total number of table records is stored in the second word, at the offset 2.
-                        // Getting the count and string offset - remembering it's big endian.
-                        int count = getWord(table, 2);
-                        int string_offset = getWord(table, 4);
-
-                        // Record starts from offset 6
-                        for (int record = 0; record < count; record++) {
-                            // Table 37 tells us that each record is 6 words -> 12 bytes, and that the nameID is 4th word so its offset is 6.
-                            // We also need to account for the first 6 bytes of the header above (Table 36), so...
-                            int nameid_offset = record * 12 + 6;
-                            int platformID = getWord(table, nameid_offset);
-                            int nameid_value = getWord(table, nameid_offset + 6);
-
-                            // Table 42 lists the valid name Identifiers. We're interested in 4 but not in Unicode encoding (for simplicity).
-                            // The encoding is stored as PlatformID and we're interested in Mac encoding
-                            if (nameid_value == 4 && platformID == 1) {
-                                // We need the string offset and length, which are the word 6 and 5 respectively
-                                int name_length = getWord(table, nameid_offset + 8);
-                                int name_offset = getWord(table, nameid_offset + 10);
-
-                                // The real name string offset is calculated by adding the string_offset
-                                name_offset = name_offset + string_offset;
-
-                                // Make sure it is inside the array
-                                if (name_offset >= 0 && name_offset + name_length < table.length)
-                                    return new String(table, name_offset, name_length);
-                            }
-                        }
+                        return getFullName(table);
                     }
                 }
 
@@ -181,6 +153,35 @@ public class TTFManager { // .ttf *.otf *.ttc
             } catch (IOException e) { // Most likely a corrupted font file
                 return null;
             }
+        }
+
+        private String getFullName(byte[] table) throws IOException {
+            if (table.length < 6)
+                return null;
+            int count = getWord(table, 2);
+            int storageOffset = getWord(table, 4);
+            if (storageOffset < 6 + 12 * count || storageOffset > table.length)
+                return null;
+
+            String unicodeName = null;
+            for (int record = 6; record < 6 + 12 * count; record += 12) {
+                if (getWord(table, record + 6) != 4) // Full font name
+                    continue;
+                int length = getWord(table, record + 8);
+                int offset = storageOffset + getWord(table, record + 10);
+                if (length == 0 || offset + length > table.length)
+                    continue;
+
+                int platform = getWord(table, record);
+                // Preserve the name used by earlier versions when a Macintosh record is available.
+                if (platform == 1)
+                    return new String(table, offset, length);
+                int encoding = getWord(table, record + 2);
+                boolean unicode = platform == 0 || (platform == 3 && (encoding == 1 || encoding == 10));
+                if (unicodeName == null && unicode && length % 2 == 0)
+                    unicodeName = new String(table, offset, length, "UTF-16BE");
+            }
+            return unicodeName;
         }
 
         public String getTtfFontName(File file) {

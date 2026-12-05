@@ -10,8 +10,8 @@
         android:name=".app.BookApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
-        android:requestLegacyExternalStorage="true"
+        android:label="@string/revived_app_name"
+        android:requestLegacyExternalStorage="false"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Translucent.NoTitleBar">
@@ -23,7 +23,7 @@
         <activity
             android:name=".activities.MainActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
-            android:label="@string/app_name"
+            android:label="@string/revived_app_name"
             android:launchMode="singleTop"
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:windowSoftInputMode="adjustNothing"
@@ -130,17 +130,17 @@
 
         <provider
             android:name="com.github.axet.androidlibrary.services.FileProvider"
-            android:authorities="com.github.axet.bookreader.files"
+            android:authorities="${applicationId}.files"
             android:exported="false"
             android:grantUriPermissions="true" />
         <provider
             android:name="com.github.axet.androidlibrary.services.StorageProvider"
-            android:authorities="com.github.axet.bookreader.storage"
+            android:authorities="${applicationId}.storage"
             android:exported="false"
             android:grantUriPermissions="true" />
         <provider
             android:name="com.github.axet.bookreader.services.ImagesProvider"
-            android:authorities="com.github.axet.bookreader.images"
+            android:authorities="${applicationId}.images"
             android:exported="false"
             android:grantUriPermissions="true" />
     </application>

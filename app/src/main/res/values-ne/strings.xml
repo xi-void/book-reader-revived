@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Book Reader</string>
+    <string name="app_name">Book Reader Revived</string>
 
     <string name="loading_book">किताब लोड हुँदैछ।</string>
     <string name="open_file">फाईल खोल्नुहोस्</string>
