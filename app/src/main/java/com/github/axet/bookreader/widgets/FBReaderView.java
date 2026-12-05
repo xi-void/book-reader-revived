@@ -119,7 +119,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public class FBReaderView extends RelativeLayout {
-    public static final String ACTION_MENU = FBReaderView.class.getCanonicalName() + ".ACTION_MENU";
+    public static final String ACTION_MENU = com.github.axet.bookreader.BuildConfig.APPLICATION_ID + ".ACTION_MENU";
 
     public static final int PAGE_OVERLAP_PERCENTS = 5; // percents
     public static final int PAGE_PAPER_COLOR = 0x80ffffff;
@@ -1543,7 +1543,7 @@ public class FBReaderView extends RelativeLayout {
         app.addAction(ActionCode.SHOW_MENU, new FBAction(app) {
             @Override
             protected void run(Object... params) {
-                a.sendBroadcast(new Intent(ACTION_MENU));
+                a.sendBroadcast(new Intent(ACTION_MENU).setPackage(a.getPackageName()));
             }
         });
         app.addAction(ActionCode.SHOW_NAVIGATION, new FBAction(app) {

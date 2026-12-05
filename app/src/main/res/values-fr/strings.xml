@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Book Reader</string>
+    <string name="app_name">Book Reader Revived</string>
 
     <string name="loading_book">Chargement</string>
     <string name="open_file">Ouvrir un fichier</string>

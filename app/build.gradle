@@ -1,14 +1,15 @@
 apply plugin: 'com.android.application'
 
 android {
+    namespace "com.github.axet.bookreader"
     compileSdkVersion 30
     ndkVersion '16.1.4479499' // stripReleaseDebugSymbols
     defaultConfig {
-        applicationId "com.github.axet.bookreader"
+        applicationId "com.github.xivoid.bookreader.revived"
         minSdkVersion 9
         targetSdkVersion 30
-        versionCode 416
-        versionName "1.15.3"
+        versionCode 417
+        versionName "1.15.4"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
     }
@@ -50,7 +51,7 @@ configurations { // TODO fix library dependency copy
 
 dependencies {
     testImplementation 'junit:junit:4.12'
-    implementation 'com.github.axet:android-library:1.35.27' // implementation project(':android-library')
+    implementation 'com.github.axet:android-library:1.36.1' // implementation project(':android-library')
     implementation 'com.android.support:design:25.3.1'
     implementation 'com.android.support:support-vector-drawable:25.3.1'
     implementation 'com.android.support.constraint:constraint-layout:1.1.3'

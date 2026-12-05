@@ -40,6 +40,10 @@ public class BookApplication extends MainApplication {
         return MainApplication.getTheme(context, PREFERENCE_THEME, light, dark);
     }
 
+    public static int getTheme(Context context, int light, int dark, int black) {
+        return MainApplication.getTheme(context, PREFERENCE_THEME, light, dark, black);
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();

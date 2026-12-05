@@ -1,6 +1,8 @@
-# Book Reader
+# Book Reader Revived
 
-Book Reader simple UI. Based on many open-source projects:
+Book Reader Revived installs alongside Book Reader and keeps its own library and settings. To add a custom font, copy its file into `Android/data/com.github.xivoid.bookreader.revived/files/Fonts/` and reopen the reader.
+
+The reader is based on these open-source projects:
 
   * FBReader (https://gitlab.com/axet/android-fbreader-library)
   * Pdfium (https://gitlab.com/axet/android-pdfium)
